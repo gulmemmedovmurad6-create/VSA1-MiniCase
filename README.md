@@ -50,4 +50,4 @@ python -m src.part2.tests.charts
 
 ## AI Şəffaflıq Bəyanatı
 
-Bu layihənin hazırlanmasında süni intellekt vasitəsi **Claude (Anthropic)** istifadə edilib. Kod (I və II Hissə), unit testlər, benchmark və qrafik skriptləri, ölçmə nəticələri və hesabatın mətni Claude tərəfindən hazırlanıb. Mərhələlər və istifadə olunan sorğu hesabatın 5.2 bölməsində ([Final-Report.pdf](Final-Report.pdf)) göstərilib.
+Bu layihənin hazırlanmasında süni intellekt vasitəsi **Claude (Anthropic)** istifadə edilib. unit testlər, benchmark və qrafik skriptləri, ölçmə nəticələri və hesabatın mətni Claude tərəfindən hazırlanıb. Mərhələlər və istifadə olunan sorğu hesabatın 5.2 bölməsində ([Final-Report.pdf](Final-Report.pdf)) göstərilib.
