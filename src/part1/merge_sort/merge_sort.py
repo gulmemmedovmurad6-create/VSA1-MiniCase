@@ -9,7 +9,6 @@ Fikir "böl və hökm sür" (divide and conquer) prinsipinə əsaslanır:
 Alqoritm sabitdir (stable): bərabər elementlərin ilkin sırası qorunur.
 """
 
-
 def merge(left, right):
     """İki çeşidlənmiş siyahını bir çeşidlənmiş siyahıya birləşdirir. O(n)"""
     result = []
