@@ -3,7 +3,7 @@ Mövzu 1 (xətti struktur): Birtərəfli Əlaqəli Siyahı (Singly Linked List).
 
 Hər düyün (Node) öz məlumatını və növbəti düyünə istinadı saxlayır.
 Siyahının əvvəlini (head) və sonunu (tail) yadda saxladığımız üçün
-əvvələ və sona əlavə etmək O(1) vaxt aparır.
+əvvələ və sona əlavə etmək O(1) vaxt aparır..
 """
 
 
