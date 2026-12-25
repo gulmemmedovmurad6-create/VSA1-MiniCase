@@ -12,37 +12,33 @@ class Node:
 
     def __init__(self, data):
         self.data = data
-        self.next = None  # Əvvəlcə heç nəyə işarə etmir
+        self.next = None 
 
 
 class LinkedList:
     """Birtərəfli əlaqəli siyahı."""
 
     def __init__(self):
-        self.head = None   # İlk düyün
-        self.tail = None   # Son düyün
-        self.size = 0      # Elementlərin sayı
-
+        self.head = None   
+        self.tail = None   
+        self.size = 0      
     def __len__(self):
         return self.size
 
     def is_empty(self):
-        """Siyahı boşdursa True qaytarır. O(1)"""
         return self.size == 0
 
-    def prepend(self, data):
-        """Siyahının əvvəlinə element əlavə edir. O(1)"""
+    def prepend(self, data):    
         new_node = Node(data)
         new_node.next = self.head
         self.head = new_node
-        if self.tail is None:      # Siyahı boş idi: yeni düyün həm head, həm tail-dir
+        if self.tail is None:      
             self.tail = new_node
         self.size += 1
 
     def append(self, data):
-        """Siyahının sonuna element əlavə edir. O(1) (tail sayəsində)"""
         new_node = Node(data)
-        if self.tail is None:      # Siyahı boşdur
+        if self.tail is None:     
             self.head = new_node
         else:
             self.tail.next = new_node
@@ -50,7 +46,6 @@ class LinkedList:
         self.size += 1
 
     def find(self, data):
-        """Elementin indeksini qaytarır, tapılmazsa -1. O(n)"""
         current = self.head
         index = 0
         while current is not None:
@@ -69,11 +64,11 @@ class LinkedList:
         current = self.head
         while current is not None:
             if current.data == data:
-                if previous is None:           # Silinən düyün head-dir
+                if previous is None:         
                     self.head = current.next
                 else:
                     previous.next = current.next
-                if current is self.tail:       # Silinən düyün tail idi
+                if current is self.tail:      
                     self.tail = previous
                 self.size -= 1
                 return True
@@ -82,19 +77,17 @@ class LinkedList:
         return False
 
     def reverse(self):
-        """Siyahını yerində tərsinə çevirir. O(n)"""
         previous = None
         current = self.head
-        self.tail = self.head              # Köhnə head yeni tail olacaq
+        self.tail = self.head             
         while current is not None:
-            next_node = current.next       # Növbətini itirməmək üçün saxla
-            current.next = previous        # İstiqaməti çevir
+            next_node = current.next       
+            current.next = previous        
             previous = current
             current = next_node
         self.head = previous
 
     def to_list(self):
-        """Siyahını adi Python siyahısı kimi qaytarır (test və çap üçün). O(n)"""
         result = []
         current = self.head
         while current is not None:
