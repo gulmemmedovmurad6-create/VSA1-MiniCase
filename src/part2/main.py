@@ -23,13 +23,7 @@ import random
 # ===========================================================================
 
 class Product:
-    """
-    Onlayn mağazadakı bir məhsul.
 
-    position: məhsulun GİRİŞ siyahısındakı sırası. Çeşidləmədən sonra
-    sabitliyi (stability) yoxlamaq üçün istifadə olunur: qiyməti eyni olan
-    məhsullar çıxışda da eyni nisbi sıra ilə qalmalıdır.
-    """
 
     def __init__(self, name, price, rating, position=0):
         self.name = name
