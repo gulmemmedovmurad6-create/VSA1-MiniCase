@@ -40,7 +40,6 @@ class Product:
 # ===========================================================================
 
 def get_price(product):
-    """Susmaya görə çeşidləmə açarı: məhsulun qiyməti."""
     return product.price
 
 
@@ -76,7 +75,6 @@ def merge_sort(items, key=get_price):
 
 
 def _merge(left, right, key):
-    """İki çeşidlənmiş siyahını birləşdirir."""
     result = []
     i = 0
     j = 0
@@ -103,14 +101,6 @@ def quick_sort(items, key=get_price):
 
 
 def _quick_sort(a, low, high, key):
-    """
-    a[low..high] hissəsini çeşidləyir.
-
-    İki vacib təkmilləşdirmə:
-      * Pivot təsadüfi seçilir -> artan/azalan girişlərdə O(n^2) hala düşmür.
-      * 3 hissəyə bölmə (kiçik | bərabər | böyük) -> çoxlu təkrarlanan qiymət
-        olanda da sürətlidir (e-ticarətdə qiymətlər tez-tez təkrarlanır).
-    """
     while low < high:
         pivot_key = key(a[random.randint(low, high)])
 
@@ -148,7 +138,6 @@ def _quick_sort(a, low, high, key):
 # ===========================================================================
 
 def lower_bound(sorted_products, price):
-    """Qiyməti >= price olan İLK məhsulun indeksi (yoxdursa len). O(log n)"""
     low = 0
     high = len(sorted_products)
     while low < high:
@@ -161,7 +150,6 @@ def lower_bound(sorted_products, price):
 
 
 def upper_bound(sorted_products, price):
-    """Qiyməti > price olan İLK məhsulun indeksi (yoxdursa len). O(log n)"""
     low = 0
     high = len(sorted_products)
     while low < high:
@@ -174,10 +162,6 @@ def upper_bound(sorted_products, price):
 
 
 def find_price_range(sorted_products, min_price, max_price):
-    """
-    Qiyməti [min_price, max_price] aralığında olan məhsulları qaytarır.
-    Siyahı qiymətə görə ARTAN çeşidlənmiş olmalıdır.
-    """
     if min_price > max_price:
         return []
     start = lower_bound(sorted_products, min_price)
@@ -190,7 +174,6 @@ def find_price_range(sorted_products, min_price, max_price):
 # ===========================================================================
 
 def is_sorted_by_price(products):
-    """Siyahı qiymətə görə artan sıradadırmı?"""
     for i in range(1, len(products)):
         if products[i - 1].price > products[i].price:
             return False
@@ -198,13 +181,6 @@ def is_sorted_by_price(products):
 
 
 def count_stability_violations(products):
-    """
-    Sabitlik pozuntularının sayı.
-
-    Qonşu iki məhsulun qiyməti eynidirsə, onlar giriş siyahısındakı sıra ilə
-    (position artan) durmalıdır. Əks halda sabitlik pozulub.
-    0 qaytarırsa -> alqoritm bu girişdə sabit işləyib.
-    """
     violations = 0
     for i in range(1, len(products)):
         same_price = products[i - 1].price == products[i].price
