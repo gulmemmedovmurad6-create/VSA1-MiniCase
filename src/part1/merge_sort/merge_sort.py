@@ -1,7 +1,6 @@
 """
 Mövzu 2 (rekursiv çeşidləmə alqoritmi): Merge Sort.
 
-Fikir "böl və hökm sür" (divide and conquer) prinsipinə əsaslanır:
   1. Massivi ortadan iki yarıya böl.
   2. Hər yarını rekursiv olaraq çeşidlə.
   3. İki çeşidlənmiş yarını birləşdir (merge).
